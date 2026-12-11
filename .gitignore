@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+*.db-*
+.env
+logs/*
+!logs/.gitkeep
+workspace/**/*
+!workspace/**/
+!workspace/**/.gitkeep
+
+# ORBIT product demos are deliverables, keep them versioned
+!workspace/products/followup-tracker-demo/
+!workspace/products/followup-tracker-demo/**
+!workspace/products/competitor-snapshot-demo/
+!workspace/products/competitor-snapshot-demo/**
+!workspace/products/freelancer-money-demo/
+!workspace/products/freelancer-money-demo/**
+workspace/products/*/__pycache__/
