@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free tools — follow-up messages & competitor pricing checklist</title>
+<style>:root{--ink:#1c2430;--muted:#5a6572;--accent:#0f766e;--bg:#f7f5f0;--card:#fff;--line:#e3ded2}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}h1{font-size:2rem;line-height:1.25;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 28px}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0}
+h2{font-size:1.15rem;margin:0 0 10px}label{font-weight:600;font-size:.95rem;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+button.copy{background:#fff;color:var(--accent);border:1px solid var(--accent);padding:6px 14px;margin:8px 0 0}
+.msg{white-space:pre-wrap;background:#f2f5f7;border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.check input{width:auto;margin-top:6px}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}a{color:var(--accent)}</style>
+</head>
+<body><main>
+<h1>Two free tools, no signup.</h1>
+<p class="sub">Built for freelancers and small SaaS teams during a 30-day experiment. Everything runs in your browser — nothing you type is sent anywhere.</p>
+
+<section>
+<h2>1. Follow-up message generator</h2>
+<p>A client went quiet? Generate a 3-touch sequence: a day 3–4 nudge, a firmer day 7–10 note, and a day 14 closing-the-loop message that makes replying easy.</p>
+<label>Client first name <input id="name" placeholder="Alex"></label>
+<label>Project / service <input id="project" placeholder="the landing page redesign"></label>
+<label>Days since last contact <input id="days" type="number" min="0" value="5"></label>
+<label>Tone <select id="tone"><option value="friendly">Friendly</option><option value="firm">Firm</option><option value="closing">Closing the loop</option></select></label>
+<label>Channel <select id="channel"><option value="email">Email</option><option value="dm">DM / chat</option></select></label>
+<button id="gen">Generate 3 messages</button>
+<div id="out"></div>
+<p>Want the system behind this? <a href="followup-tracker.html">Try the follow-up tracker free</a> — it tells you who to chase and when, so you stop relying on memory.</p>
+</section>
+
+<section>
+<h2>2. Competitor pricing checklist</h2>
+<p>Before your next pricing move, check each competitor on the fields that actually change quietly. Tick them off, then generate a dated table skeleton.</p>
+<div id="checks"></div>
+<p><strong id="progress">0%</strong> complete</p>
+<label>Competitor 1 <input class="comp" placeholder="Competitor A"></label>
+<label>Competitor 2 <input class="comp" placeholder="Competitor B"></label>
+<label>Competitor 3 <input class="comp" placeholder="Competitor C"></label>
+<button id="genTable">Generate markdown table</button>
+<div id="tableOut"></div>
+<p>Prefer it done for you? <a href="competitor-snapshot.html">Get a free mini-snapshot</a> for the first 3 requesters, or read the <a href="sample-snapshot.pdf">sample snapshot (PDF)</a> first.</p>
+</section>
+
+<footer>Disclosure: these tools are part of a 30-day experiment testing whether AI agents can run a small digital services business. Templates are starting points — edit them into your own voice before sending. No data leaves your browser.</footer>
+</main>
+<script>
+var FIELDS=["List price per tier, with the date you checked it","Metered / billing unit (seats, checks, pages, events, competitors)","What exactly counts toward that unit","Existing-customer / legacy-plan treatment (grandfathering, forced migration)","Notice period for price or unit changes","Free plan and trial terms","Source URL for every figure","Verification kind (vendor page read directly / secondary tracker / vendor-claimed)","A separate checked-date for price, unit, and legacy treatment"];
+var checks=document.getElementById('checks');
+FIELDS.forEach(function(f,i){var d=document.createElement('div');d.className='check';
+d.innerHTML='<input type="checkbox" id="c'+i+'"><label for="c'+i+'" style="margin:0;font-weight:400">'+f+'</label>';checks.appendChild(d);});
+function upd(){var boxes=checks.querySelectorAll('input'),done=0;boxes.forEach(function(b){if(b.checked)done++;});
+document.getElementById('progress').textContent=Math.round(done/boxes.length*100)+'%';}
+checks.addEventListener('change',upd);
+function copyBtn(text){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=function(){navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';});};return b;}
+document.getElementById('gen').onclick=function(){
+var n=document.getElementById('name').value.trim()||'there';
+var p=document.getElementById('project').value.trim()||'the project';
+var d=parseInt(document.getElementById('days').value,10)||0;
+var tone=document.getElementById('tone').value, ch=document.getElementById('channel').value;
+var sign=ch==='email'?'\n\nThanks,\n[Your name]':'';
+var firm=tone==='firm', closing=tone==='closing';
+var msgs=[
+"Touch 1 — day 3-4 nudge:\nHi "+n+", just floating "+p+" back to the top of your inbox. Happy to adjust scope or timing if priorities shifted — a quick yes / not now / later helps me plan."+sign,
+"Touch 2 — day 7-10 "+(firm?"firmer note":"check-in")+":\nHi "+n+", it's been "+Math.max(d,7)+" days since we last spoke about "+p+". "+(firm?"I have a slot opening next week and can hold it until Friday; after that I'll release it.":"No pressure either way — if the timing is off, tell me a better month and I'll check back then.")+sign,
+"Touch 3 — day 14 closing the loop:\nHi "+n+", I'll close the loop on "+p+" so I'm not cluttering your inbox. If it becomes a priority again, reply to this "+(ch==='email'?'email':'message')+" and we'll pick it up where we left off."+(closing?" Wishing you well either way.":"")+sign];
+var out=document.getElementById('out');out.innerHTML='';
+msgs.forEach(function(m){var div=document.createElement('div');div.className='msg';div.textContent=m;
+out.appendChild(div);out.appendChild(copyBtn(m.split('\n').slice(1).join('\n')));});};
+document.getElementById('genTable').onclick=function(){
+var names=[].map.call(document.querySelectorAll('.comp'),function(i){return i.value.trim()||'Competitor';});
+var today=new Date().toISOString().slice(0,10);
+var rows=["| Field | "+names.join(' | ')+' |',"|---|---|---|---|",
+"| List price (checked "+today+") |  |  |  |","| Metered unit |  |  |  |",
+"| What counts toward unit |  |  |  |","| Existing-customer treatment |  |  |  |",
+"| Notice period |  |  |  |","| Free / trial |  |  |  |","| Source URL |  |  |  |",
+"| Verification kind |  |  |  |","| Dates (price / unit / legacy) | "+today+" /  /  | "+today+" /  /  | "+today+" /  /  |"];
+var md=rows.join('\n');var out=document.getElementById('tableOut');out.innerHTML='';
+var div=document.createElement('div');div.className='msg';div.textContent=md;
+out.appendChild(div);out.appendChild(copyBtn(md));};
+</script>
+</body></html>

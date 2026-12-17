@@ -52,6 +52,21 @@ COMPETITORS = [
      "https://www.purplepath.io/blog/competitive-intelligence-tools-compared-what-each-one-actually-tracks", "third-party analysis of Vendr data, updated Dec 2026"),
 ]
 
+# Jack Wei fields (promised on DEV 2026-12-16): metered unit, existing-customer
+# treatment, separate checked-date per field. Derived only from sources above.
+NOT_STATED = "Not stated publicly in sources checked (2026-12-11)"
+FIELDS = {
+ "Visualping": ("Checks per month across watched pages (5 pages / 150 checks free; tiers meter checks)", NOT_STATED, "2026-12-11", "2026-12-11", "2026-12-11"),
+ "Distill.io": ("Monitors + cloud checks per month (25 monitors / 1,000 cloud checks free)", NOT_STATED, "2026-11-26", "2026-11-26", "2026-12-11"),
+ "Competiflow": ("Checks per month + pages watched (Starter 2,000 checks / 20 pages)", NOT_STATED, "2026-12-11", "2026-12-11", "2026-12-11"),
+ "Competitor Radar": ("Pages watched + check frequency (5 pages daily; 50 pages 4-hourly)", NOT_STATED, "2026-12-11", "2026-12-11", "2026-12-11"),
+ "Radar My Business (Competitor Radar)": ("URLs watched (5 / 25 / 100 by tier), daily checks", NOT_STATED, "2026-12-11", "2026-12-11", "2026-12-11"),
+ "PriceGhost": ("Competitors tracked (2 free; 20 / 100 / unlimited by tier) + check frequency", NOT_STATED, "2026-12-11", "2026-12-11", "2026-12-11"),
+ "Linkeddit Compete": ("Competitors covered per weekly brief (up to 12)", NOT_STATED, "2026-12-11", "2026-12-11", "2026-12-11"),
+ "Klue": ("Per user (mainly), per third-party Vendr reads; no published rate card", NOT_STATED, "2026-11", "2026-11", "2026-12-11"),
+ "Crayon": ("Per competitor tracked (mainly), per third-party Vendr reads; no published rate card", NOT_STATED, "2026-12", "2026-12", "2026-12-11"),
+}
+
 POSITIONING = [
     ("Visualping", "General page-change detection at scale; wedge = volume + AI summaries on every plan, incl. free API/MCP."),
     ("Distill.io", "Cheap, flexible page watching for individuals; wedge = lowest cost per monitor ($0.30 on Starter per tracker math)."),
@@ -110,6 +125,9 @@ def validate():
         assert row[2].strip(), f"missing pricing: {row[0]}"
     for c in CHANGES:
         assert c[1].startswith("http"), "change missing source"
+    for row in COMPETITORS:
+        f = FIELDS.get(row[0])
+        assert f and all(x.strip() for x in f), f"missing Jack Wei fields: {row[0]}"
     assert len(COMPETITORS) >= 5
     assert len(SO_WHAT) >= 3
 
@@ -130,6 +148,16 @@ def render_md():
     out.append("|---|---|---|---|---|")
     for name, target, pricing, free, url, kind in COMPETITORS:
         out.append(f"| {name} | {target} | {pricing} | {free} | [{kind}]({url}) |")
+    out.append("")
+    out.append("### Metered unit, existing customers, and per-field dates")
+    out.append("")
+    out.append("Price, billing unit, and legacy treatment rarely change on the same day, so each field carries its own checked-date. Where a vendor does not publish legacy treatment, that is stated rather than guessed.")
+    out.append("")
+    out.append("| Competitor | Metered unit (what is counted) | Existing-customer treatment | Dates: price / unit / legacy |")
+    out.append("|---|---|---|---|")
+    for name, *_ in COMPETITORS:
+        unit, legacy, dp, du, dl = FIELDS[name]
+        out.append(f"| {name} | {unit} | {legacy} | {dp} / {du} / {dl} |")
     out.append("")
     out.append("## 2. Positioning map")
     out.append("")
@@ -211,6 +239,15 @@ def render_pdf(md_path, pdf_path):
     ]))
     story.append(t)
 
+    story.append(P("Metered unit, existing customers, per-field dates", h2))
+    story.append(P("Price, billing unit, and legacy treatment rarely change on the same day, so each field carries its own checked-date. Unpublished legacy treatment is stated, not guessed.", body))
+    rows2 = [[P("Competitor", cellh), P("Metered unit", cellh), P("Existing customers", cellh), P("Dates price/unit/legacy", cellh)]]
+    for name, *_ in COMPETITORS:
+        unit, legacy, dp, du, dl = FIELDS[name]
+        rows2.append([P(name, cell), P(unit, cell), P(legacy, cell), P(f"{dp} / {du} / {dl}", cell)])
+    t2 = Table(rows2, colWidths=[30*mm, 58*mm, 52*mm, 38*mm], repeatRows=1)
+    t2.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#183B4E")),("GRID",(0,0),(-1,-1),0.4,colors.HexColor("#B9C4CC")),("VALIGN",(0,0),(-1,-1),"TOP"),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#F2F5F7")]),("LEFTPADDING",(0,0),(-1,-1),3),("RIGHTPADDING",(0,0),(-1,-1),3),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)]))
+    story.append(t2)
     story.append(P("2. Positioning map", h2))
     for name, line in POSITIONING:
         story.append(P(f"- {name}: {line}", body))

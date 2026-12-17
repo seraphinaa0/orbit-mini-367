@@ -46,6 +46,7 @@
   "workspace/products/competitor-snapshot-demo/test_snapshot.py::test_build_outputs_exist_and_pdf_valid",
   "workspace/products/competitor-snapshot-demo/test_snapshot.py::test_changes_sourced_or_explicit_none",
   "workspace/products/competitor-snapshot-demo/test_snapshot.py::test_competitor_count_and_sources",
+  "workspace/products/competitor-snapshot-demo/test_snapshot.py::test_jack_wei_fields_present",
   "workspace/products/competitor-snapshot-demo/test_snapshot.py::test_so_what_falsifiable_and_tied",
   "workspace/products/followup-tracker-demo/test_tracker.py::test_build_script_runs_and_creates_workbook",
   "workspace/products/followup-tracker-demo/test_tracker.py::test_formulas_and_conditional_formatting",

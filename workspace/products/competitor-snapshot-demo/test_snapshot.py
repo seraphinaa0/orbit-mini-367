@@ -43,3 +43,12 @@ def test_build_outputs_exist_and_pdf_valid():
     assert bs.CHECKED in text
     for name, *_ in bs.COMPETITORS:
         assert name.split(" (")[0] in text
+
+
+def test_jack_wei_fields_present():
+    for name, *_ in bs.COMPETITORS:
+        unit, legacy, dp, du, dl = bs.FIELDS[name]
+        assert unit.strip() and legacy.strip() and dp and du and dl
+    text = bs.render_md()
+    assert "Metered unit" in text and "Existing-customer" in text
+    assert bs.NOT_STATED in text

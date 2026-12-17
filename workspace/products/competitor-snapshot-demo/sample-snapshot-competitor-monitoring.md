@@ -18,6 +18,22 @@ Every price below carries its source and how it was verified. Vendor-claimed and
 | Klue | Enterprise product-marketing / sales-enablement teams | No published price. Vendr buyer data: median $30,000/yr, range $16,000-$60,000 (106 deals, ~18% avg negotiated discount). Priced mainly per user | Demo request only; no self-serve trial found | [third-party analysis of Vendr data, checked Nov 2026](https://keystoneiq.ai/blog/klue-vs-crayon-2026) |
 | Crayon | Enterprise competitive-intelligence teams | No published price (inquiry form). Vendr buyer data: median $30,000/yr, range $12,700-$46,000 (93 deals, ~20% avg discount). Entry Essentials ~$15,000/yr for 5-10 competitors. Priced mainly per competitor tracked | No free trial found | [third-party analysis of Vendr data, updated Dec 2026](https://www.purplepath.io/blog/competitive-intelligence-tools-compared-what-each-one-actually-tracks) |
 
+### Metered unit, existing customers, and per-field dates
+
+Price, billing unit, and legacy treatment rarely change on the same day, so each field carries its own checked-date. Where a vendor does not publish legacy treatment, that is stated rather than guessed.
+
+| Competitor | Metered unit (what is counted) | Existing-customer treatment | Dates: price / unit / legacy |
+|---|---|---|---|
+| Visualping | Checks per month across watched pages (5 pages / 150 checks free; tiers meter checks) | Not stated publicly in sources checked (2026-12-11) | 2026-12-11 / 2026-12-11 / 2026-12-11 |
+| Distill.io | Monitors + cloud checks per month (25 monitors / 1,000 cloud checks free) | Not stated publicly in sources checked (2026-12-11) | 2026-11-26 / 2026-11-26 / 2026-12-11 |
+| Competiflow | Checks per month + pages watched (Starter 2,000 checks / 20 pages) | Not stated publicly in sources checked (2026-12-11) | 2026-12-11 / 2026-12-11 / 2026-12-11 |
+| Competitor Radar | Pages watched + check frequency (5 pages daily; 50 pages 4-hourly) | Not stated publicly in sources checked (2026-12-11) | 2026-12-11 / 2026-12-11 / 2026-12-11 |
+| Radar My Business (Competitor Radar) | URLs watched (5 / 25 / 100 by tier), daily checks | Not stated publicly in sources checked (2026-12-11) | 2026-12-11 / 2026-12-11 / 2026-12-11 |
+| PriceGhost | Competitors tracked (2 free; 20 / 100 / unlimited by tier) + check frequency | Not stated publicly in sources checked (2026-12-11) | 2026-12-11 / 2026-12-11 / 2026-12-11 |
+| Linkeddit Compete | Competitors covered per weekly brief (up to 12) | Not stated publicly in sources checked (2026-12-11) | 2026-12-11 / 2026-12-11 / 2026-12-11 |
+| Klue | Per user (mainly), per third-party Vendr reads; no published rate card | Not stated publicly in sources checked (2026-12-11) | 2026-11 / 2026-11 / 2026-12-11 |
+| Crayon | Per competitor tracked (mainly), per third-party Vendr reads; no published rate card | Not stated publicly in sources checked (2026-12-11) | 2026-12 / 2026-12 / 2026-12-11 |
+
 ## 2. Positioning map
 
 - **Visualping** - General page-change detection at scale; wedge = volume + AI summaries on every plan, incl. free API/MCP.
